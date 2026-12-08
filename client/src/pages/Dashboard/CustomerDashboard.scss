@@ -1,0 +1,162 @@
+.customer-dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f8f9fa;
+    color: var(--text-slate);
+
+    &__header {
+        padding-block: 1rem;
+        background: var(--dark-surface);
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--bg-surface);
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--bg-surface);
+        }
+    }
+
+    &__brand-icon {
+        display: grid;
+        place-items: center;
+        width: 2.375rem;
+        height: 2.375rem;
+        border-radius: 0.625rem;
+        background: var(--accent-purple);
+        font-size: 1.125rem;
+    }
+
+    &__layout {
+        display: grid;
+        flex: 1;
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1rem, 2.5vw, 1.5rem);
+        padding-block: clamp(1.5rem, 4vw, 3.25rem);
+
+        @media (min-width: 62rem) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        }
+    }
+
+    &__main {
+        min-width: 0;
+    }
+
+    &__sidebar {
+        min-width: 0;
+        padding: clamp(0.875rem, 2.5vw, 1.25rem);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        background: var(--bg-surface);
+        box-shadow: var(--shadow-sm);
+    }
+
+    &__profile {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.25rem 0 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        overflow-wrap: anywhere;
+    }
+
+    &__avatar {
+        display: grid;
+        place-items: center;
+        flex: 0 0 2.625rem;
+        height: 2.625rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--accent-purple) 14%, var(--bg-surface));
+        color: var(--accent-purple-text);
+        font-size: 1.125rem;
+        font-weight: 800;
+    }
+
+    &__name {
+        margin: 0;
+        color: var(--dark-surface);
+        font-size: 0.9375rem;
+        font-weight: 800;
+    }
+
+    &__email {
+        margin: 0.1875rem 0 0;
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+    }
+
+    &__nav {
+        display: grid;
+        gap: 0.25rem;
+        margin-top: 0.75rem;
+
+        :is(a, button) {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 2.75rem;
+            padding: 0.5rem 0.75rem;
+            border: 0;
+            border-radius: 0.625rem;
+            background: transparent;
+            color: var(--text-slate);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-align: start;
+            text-decoration: none;
+            transition: background-color 180ms ease, color 180ms ease;
+
+            &:hover,
+            &[aria-current='page'] {
+                background: color-mix(in srgb, var(--accent-purple) 12%, var(--bg-surface));
+                color: var(--accent-purple-text);
+            }
+
+            svg {
+                flex: 0 0 1rem;
+            }
+        }
+
+        & .customer-dashboard__logout {
+            color: #b91c1c;
+
+            &:hover {
+                background: #fef2f2;
+                color: #b91c1c;
+            }
+        }
+
+        @media (min-width: 36rem) and (max-width: 61.999rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    :is(a, button):focus-visible {
+        outline: 2px solid var(--accent-purple);
+        outline-offset: 3px;
+    }
+
+    &__footer {
+        padding-block: 0.875rem 1.25rem;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__nav :is(a, button) {
+            transition: none;
+        }
+    }
+}

@@ -1,0 +1,390 @@
+.admin-page {
+    min-width: 0;
+    color: var(--text-slate);
+
+    &__heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.875rem 1.25rem;
+        margin-bottom: 1.5rem;
+
+        h1 {
+            margin: 0;
+            color: var(--dark-surface);
+            font-family: inherit;
+            font-size: clamp(1.875rem, 4vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 1.15;
+        }
+
+        p {
+            margin: 0.5rem 0 0;
+            color: var(--text-secondary);
+        }
+    }
+
+    &--form {
+        max-width: 54rem;
+    }
+}
+
+.admin-primary,
+.admin-modal .ant-btn.admin-modal__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-gold);
+    border-radius: 0.625rem;
+    background: var(--accent-gold);
+    color: var(--dark-surface);
+    box-shadow: none;
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    &:hover {
+        border-color: var(--accent-gold-light);
+        background: var(--accent-gold-light);
+        color: var(--dark-surface);
+    }
+}
+
+.admin-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--accent-purple-text);
+    font-size: 0.875rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--accent-purple-text);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+}
+
+.admin-metrics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.875rem, 2vw, 1.25rem);
+
+    @media (min-width: 36rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 75rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.admin-metric,
+.admin-shortcuts,
+.admin-form-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.375rem);
+    overflow-wrap: anywhere;
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: var(--admin-metric-tint);
+        color: var(--admin-metric-icon);
+        font-size: 1.125rem;
+    }
+
+    h2 {
+        margin: 0 0 0.3125rem;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+    }
+
+    p {
+        margin: 0;
+        color: var(--dark-surface);
+        font-size: clamp(1.625rem, 3vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+    }
+
+    p.admin-metric__unavailable {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    &--purple {
+        --admin-metric-tint: #ede9fe;
+        --admin-metric-icon: var(--accent-purple-text);
+    }
+
+    &--orange {
+        --admin-metric-tint: #fff2db;
+        --admin-metric-icon: #92400e;
+    }
+
+    &--green {
+        --admin-metric-tint: #e5f8ef;
+        --admin-metric-icon: #047857;
+    }
+
+    &--blue {
+        --admin-metric-tint: #e0f2fe;
+        --admin-metric-icon: #0369a1;
+    }
+}
+
+.admin-shortcuts {
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+
+    h2 {
+        margin: 0 0 1rem;
+        color: var(--dark-surface);
+        font-family: inherit;
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    &__links {
+        display: grid;
+        gap: 0.75rem;
+
+        @media (min-width: 48rem) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 3rem;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.625rem;
+            color: var(--accent-purple-text);
+            font-size: 0.875rem;
+            font-weight: 750;
+            text-decoration: none;
+
+            &:hover {
+                border-color: var(--accent-purple-light);
+                background: #f5f3ff;
+            }
+
+            span {
+                flex: 1;
+            }
+
+            svg {
+                flex: none;
+            }
+        }
+    }
+}
+
+.admin-table.ant-table-wrapper {
+    min-width: 0;
+    border-radius: 16px;
+
+    .ant-table-tbody > tr > td {
+        padding: 0.875rem 1rem;
+        border-bottom-color: var(--border-subtle);
+        background: var(--bg-surface);
+    }
+
+    .ant-table-tbody > tr.ant-table-row:hover > td,
+    .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+        background: #f8fafc;
+    }
+
+    .ant-pagination {
+        padding-inline: 0.75rem;
+    }
+}
+
+.admin-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.admin-product-thumbnail {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 3.375rem;
+    height: 3.375rem;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.625rem;
+    background: #f1f5f9;
+    color: var(--text-secondary);
+    font-size: 1rem;
+
+    .ant-image {
+        position: absolute;
+        inset: 0;
+    }
+
+    .ant-image-img {
+        display: block;
+        object-fit: contain;
+    }
+}
+
+.ant-btn.admin-row-action {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: 0.5rem;
+    background: #ede9fe;
+    color: var(--accent-purple-text);
+
+    &:hover {
+        background: #ddd6fe;
+        color: var(--accent-purple-text);
+    }
+
+    &--edit {
+        background: #e0f2fe;
+        color: #0369a1;
+
+        &:hover {
+            background: #bae6fd;
+            color: #075985;
+        }
+    }
+
+    &--delete {
+        background: #fef2f2;
+        color: #b91c1c;
+
+        &:hover {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    }
+}
+
+.admin-delete-icon {
+    color: #b91c1c;
+}
+
+.admin-form-card {
+    padding: clamp(1rem, 3.5vw, 2rem);
+}
+
+.admin-form.storefront-form {
+    .ant-select-outlined {
+        width: 100%;
+        min-height: 3rem;
+        border-color: #cbd5e1;
+        border-radius: 0.625rem;
+        font-size: 1rem;
+
+        &:hover {
+            border-color: var(--accent-purple-light);
+        }
+
+        &:focus-within,
+        &.ant-select-focused {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-purple) 16%, transparent);
+        }
+    }
+
+    .ant-input:disabled {
+        background: #f1f5f9;
+    }
+
+    &.admin-form--grid {
+        @media (min-width: 40rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .admin-form__full {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+.admin-upload {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    color: var(--text-secondary);
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    > .anticon {
+        color: var(--accent-purple-text);
+        font-size: 1.5rem;
+    }
+
+    strong {
+        color: var(--text-slate);
+    }
+
+    &--selected {
+        border-color: var(--accent-emerald);
+        background: #f0fdf4;
+
+        > .anticon {
+            color: #047857;
+        }
+    }
+
+    input {
+        width: min(100%, 24rem);
+
+        &:focus-visible {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-purple) 16%, transparent);
+        }
+    }
+}
+
+.admin-modal .ant-modal .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+    border-radius: 16px;
+
+    .ant-modal-body {
+        min-height: 0;
+        overflow: auto;
+        padding: 0.5rem 0.25rem;
+    }
+}
